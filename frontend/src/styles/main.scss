@@ -1,0 +1,205 @@
+:root {
+  --primary: #4F7CFF;
+  --primary-light: #7B9FFF;
+  --primary-dark: #2B5BDB;
+  --secondary: #FF6B6B;
+  --accent: #FFD166;
+  --success: #06D6A0;
+  --warning: #FFB347;
+  --info: #6FBBFF;
+  --bg: #F0F4FF;
+  --bg-card: #FFFFFF;
+  --text-main: #1A2340;
+  --text-sub: #5A6A9A;
+  --text-muted: #9AA5C4;
+  --border: #E0E8FF;
+  --radius: 16px;
+  --radius-sm: 8px;
+  --shadow: 0 4px 24px rgba(79, 124, 255, 0.10);
+  --shadow-lg: 0 8px 40px rgba(79, 124, 255, 0.18);
+  --gradient-main: linear-gradient(135deg, #4F7CFF 0%, #7B4FFF 100%);
+  --gradient-hero: linear-gradient(135deg, #1A2340 0%, #2B5BDB 50%, #7B4FFF 100%);
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html, body {
+  font-family: 'PingFang SC', 'Microsoft YaHei', system-ui, sans-serif;
+  background: var(--bg);
+  color: var(--text-main);
+  min-height: 100vh;
+  scroll-behavior: smooth;
+}
+
+#app {
+  min-height: 100vh;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+#nprogress .bar {
+  background: var(--primary) !important;
+  height: 3px !important;
+}
+
+#nprogress .peg {
+  box-shadow: 0 0 10px var(--primary), 0 0 5px var(--primary) !important;
+}
+
+.campus-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 10px 24px;
+  border-radius: 50px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.25s ease;
+  border: none;
+  font-size: 15px;
+
+  &.primary {
+    background: var(--gradient-main);
+    color: #fff;
+    box-shadow: 0 4px 15px rgba(79, 124, 255, 0.4);
+    &:hover { transform: translateY(-2px); box-shadow: 0 6px 20px rgba(79, 124, 255, 0.5); }
+  }
+  &.outline {
+    background: transparent;
+    color: var(--primary);
+    border: 2px solid var(--primary);
+    &:hover { background: rgba(79, 124, 255, 0.08); }
+  }
+  &.white {
+    background: #fff;
+    color: var(--primary);
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+    &:hover { transform: translateY(-2px); }
+  }
+}
+
+.page-container {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+.card {
+  background: var(--bg-card);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  border: 1px solid var(--border);
+  overflow: hidden;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+  &:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--shadow-lg);
+  }
+}
+
+.tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 12px;
+  border-radius: 50px;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.section-title {
+  font-size: 28px;
+  font-weight: 800;
+  color: var(--text-main);
+  position: relative;
+  display: inline-block;
+  margin-bottom: 8px;
+  &::after {
+    content: '';
+    position: absolute;
+    bottom: -4px;
+    left: 0;
+    width: 40px;
+    height: 4px;
+    background: var(--gradient-main);
+    border-radius: 2px;
+  }
+}
+
+.el-button--primary {
+  background: var(--gradient-main) !important;
+  border-color: var(--primary) !important;
+  border-radius: 8px !important;
+}
+
+.el-card {
+  border-radius: var(--radius) !important;
+  border: 1px solid var(--border) !important;
+  box-shadow: var(--shadow) !important;
+}
+
+.glass-card {
+  background: rgba(255, 255, 255, 0.7);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  border-radius: var(--radius);
+}
+
+.text-gradient {
+  background: var(--gradient-main);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-12px); }
+}
+
+@keyframes pulse-glow {
+  0%, 100% { box-shadow: 0 0 20px rgba(79, 124, 255, 0.3); }
+  50% { box-shadow: 0 0 40px rgba(79, 124, 255, 0.6); }
+}
+
+@keyframes gradientBG {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+.fade-enter-active, .fade-leave-active {
+  transition: opacity 0.3s ease;
+}
+.fade-enter-from, .fade-leave-to {
+  opacity: 0;
+}
+
+.slide-up-enter-active {
+  transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+.slide-up-enter-from {
+  opacity: 0;
+  transform: translateY(20px);
+}
+
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: var(--bg);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--border);
+  border-radius: 3px;
+  &:hover { background: var(--primary-light); }
+}
